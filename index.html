@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phuket Yacht Charter | Luxury Private Island Experiences</title>
+  <meta name="description" content="Luxury yacht charters in Phuket — catamarans, speedboats, and private yachts. Phi Phi, James Bond Island, and bespoke Andaman itineraries." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ocean: {
+              950: '#030d18',
+              900: '#071e33',
+              800: '#0c2d4d',
+              700: '#134066',
+              600: '#1a5585',
+            },
+            sand: '#f7f9fc',
+            foam: '#e8f2fa',
+            gold: {
+              DEFAULT: '#c9a962',
+              light: '#e8d5a3',
+              dark: '#a68b4b',
+            },
+          },
+          fontFamily: {
+            display: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            luxury: '0 25px 50px -12px rgba(7, 30, 51, 0.18)',
+            glass: '0 8px 32px rgba(7, 30, 51, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(3, 13, 24, 0.72) 0%, rgba(7, 30, 51, 0.55) 45%, rgba(3, 13, 24, 0.88) 100%);
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+    .glass-dark {
+      background: rgba(7, 30, 51, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .card-image { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .img-zoom:hover .card-image { transform: scale(1.06); }
+    .dest-card { transition: transform 0.45s ease, box-shadow 0.45s ease; }
+    .dest-card:hover { transform: translateY(-6px); box-shadow: 0 28px 56px -16px rgba(7, 30, 51, 0.22); }
+    .match-tag { transition: all 0.3s ease; }
+    .match-tag[aria-pressed="true"] {
+      background: linear-gradient(135deg, #071e33 0%, #0c2d4d 100%);
+      border-color: #c9a962;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(7, 30, 51, 0.2);
+    }
+    .match-tag[aria-pressed="true"] svg { color: #e8d5a3; }
+    .fleet-card { transition: opacity 0.4s ease, transform 0.45s ease, box-shadow 0.45s ease, border-color 0.4s ease; }
+    .fleet-cards.has-selection .fleet-card:not(.is-recommended) { opacity: 0.42; }
+    .fleet-card.is-recommended {
+      opacity: 1 !important;
+      border-color: #c9a962;
+      box-shadow: 0 28px 56px -12px rgba(7, 30, 51, 0.28);
+      transform: translateY(-6px);
+    }
+    .gold-line { background: linear-gradient(90deg, transparent, #c9a962, transparent); height: 1px; }
+    .fade-up { animation: fadeUp 0.8s ease forwards; opacity: 0; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; }
+    .quiz-option {
+      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    }
+    .quiz-option:hover { transform: translateY(-1px); }
+    .quiz-option.is-selected {
+      border-color: #c9a962;
+      background: rgba(201, 169, 98, 0.08);
+      box-shadow: 0 4px 16px rgba(201, 169, 98, 0.15);
+    }
+    .quiz-question { transition: opacity 0.35s ease, transform 0.35s ease; }
+    .quiz-question.is-hidden { opacity: 0.35; pointer-events: none; }
+    .quiz-result-panel {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, margin 0.5s ease;
+    }
+    .quiz-result-panel.is-visible {
+      max-height: 800px;
+      opacity: 1;
+      margin-top: 2rem;
+    }
+    @keyframes resultReveal {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .quiz-result-card { animation: resultReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .quiz-progress-fill { transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .route-card {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.35s ease;
+    }
+    .route-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 48px -16px rgba(7, 30, 51, 0.2);
+      border-color: rgba(201, 169, 98, 0.35);
+    }
+    .review-card { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+    .review-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -12px rgba(7, 30, 51, 0.12); }
+    .faq-item summary { list-style: none; cursor: pointer; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item[open] summary .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform 0.3s ease; }
+    .sticky-fab {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .sticky-fab:hover { transform: scale(1.05); }
+    .sticky-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px) scale(0.95);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    }
+    .sticky-menu.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-600 bg-sand antialiased">
+
+  <!-- Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" id="header">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-[4.5rem]">
+        <a href="#" class="flex items-center gap-2.5 group">
+          <span class="w-9 h-9 rounded-full border border-gold/50 flex items-center justify-center text-gold group-hover:border-gold transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v18M5 10l7-7 7 7"/></svg>
+          </span>
+          <span class="font-display text-xl sm:text-2xl text-white tracking-wide">Phuket Yacht</span>
+        </a>
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="#routes" class="text-sm text-white/75 hover:text-gold-light transition-colors tracking-wide">Routes</a>
+          <a href="#fleet" class="text-sm text-white/75 hover:text-gold-light transition-colors tracking-wide">Fleet</a>
+          <a href="#reviews" class="text-sm text-white/75 hover:text-gold-light transition-colors tracking-wide">Reviews</a>
+          <a href="#faq" class="text-sm text-white/75 hover:text-gold-light transition-colors tracking-wide">FAQ</a>
+          <a href="#contact" class="text-sm text-white/75 hover:text-gold-light transition-colors tracking-wide">Contact</a>
+          <a href="#contact" class="text-sm font-medium bg-gold text-ocean-950 px-5 py-2.5 rounded-full hover:bg-gold-light transition-all shadow-lg shadow-gold/20">Book Charter</a>
+        </div>
+        <button type="button" id="menu-btn" class="lg:hidden p-2 text-white" aria-label="Menu" aria-expanded="false">
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="hidden lg:hidden glass-dark mx-4 mb-4 rounded-2xl overflow-hidden">
+      <div class="px-5 py-5 flex flex-col gap-1">
+        <a href="#routes" class="text-white/90 py-3 px-2 mobile-link border-b border-white/5">Routes</a>
+        <a href="#fleet" class="text-white/90 py-3 px-2 mobile-link border-b border-white/5">Fleet</a>
+        <a href="#reviews" class="text-white/90 py-3 px-2 mobile-link border-b border-white/5">Reviews</a>
+        <a href="#faq" class="text-white/90 py-3 px-2 mobile-link border-b border-white/5">FAQ</a>
+        <a href="#contact" class="text-white/90 py-3 px-2 mobile-link">Contact</a>
+        <a href="#contact" class="mt-3 text-center font-medium bg-gold text-ocean-950 py-3 rounded-full mobile-link">Book Charter</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1540979258-0ebb82097950?auto=format&fit=crop&w=2400&q=90"
+        alt="Luxury superyacht on turquoise Andaman Sea near Phuket"
+        class="w-full h-full object-cover scale-105"
+      />
+      <div class="absolute inset-0 hero-overlay"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-ocean-950 via-transparent to-ocean-950/40"></div>
+    </div>
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-28 pb-20">
+      <div class="inline-flex items-center gap-2 glass-dark rounded-full px-4 py-2 mb-8 fade-up">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+        <span class="text-xs uppercase tracking-[0.3em] text-white/90">Phuket · Andaman Sea</span>
+      </div>
+      <h1 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-medium text-white leading-[1.05] tracking-tight fade-up delay-1">
+        Phuket by Sea,<br />
+        <span class="italic text-gold-light">Elevated</span>
+      </h1>
+      <p class="mt-6 text-lg sm:text-xl text-gold-light/95 font-light tracking-wide fade-up delay-2">
+        Luxury Yacht &amp; Island Experiences in Phuket
+      </p>
+      <p class="mt-5 text-base sm:text-lg text-white/70 max-w-2xl mx-auto leading-relaxed font-light fade-up delay-2">
+        Private charters to Phi Phi, hidden lagoons, and golden-hour horizons — curated by local experts for discerning travellers.
+      </p>
+      <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 fade-up delay-3">
+        <a href="#boat-quiz" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold text-ocean-950 font-medium px-9 py-4 rounded-full hover:bg-gold-light transition-all shadow-luxury">
+          Find Your Boat
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/30 text-white font-medium px-9 py-4 rounded-full hover:bg-white/10 transition-all backdrop-blur-sm">
+          Request Quote
+        </a>
+      </div>
+    </div>
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 hidden sm:block">
+      <div class="w-px h-12 bg-gradient-to-b from-gold/80 to-transparent mx-auto"></div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section id="why-us" class="py-24 sm:py-32 bg-white relative overflow-hidden">
+    <div class="absolute top-0 left-0 right-0 gold-line max-w-3xl mx-auto"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
+        <p class="text-gold-dark text-xs uppercase tracking-[0.35em] font-medium mb-4">The Phuket Yacht Difference</p>
+        <h2 class="font-display text-4xl sm:text-5xl text-ocean-900 font-medium">Why Choose Us</h2>
+        <p class="mt-5 text-slate-500 leading-relaxed">A boutique charter partner built on local expertise, premium vessels, and seamless bilingual service.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div class="glass rounded-2xl p-8 shadow-glass hover:shadow-luxury transition-all duration-400 group">
+          <div class="w-12 h-12 rounded-xl bg-ocean-900/5 flex items-center justify-center text-ocean-800 group-hover:bg-gold/10 group-hover:text-gold-dark transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3 class="mt-6 font-display text-xl text-ocean-900">Local Phuket Experts</h3>
+          <p class="mt-3 text-sm text-slate-500 leading-relaxed">Born on these waters. We know every tide, bay, and secret anchorage the guidebooks miss.</p>
+        </div>
+        <div class="glass rounded-2xl p-8 shadow-glass hover:shadow-luxury transition-all duration-400 group">
+          <div class="w-12 h-12 rounded-xl bg-ocean-900/5 flex items-center justify-center text-ocean-800 group-hover:bg-gold/10 group-hover:text-gold-dark transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3l2 4h11l2-4H5zm2 6l-1.5 9h11L15 9H7z"/></svg>
+          </div>
+          <h3 class="mt-6 font-display text-xl text-ocean-900">Premium Boats</h3>
+          <p class="mt-3 text-sm text-slate-500 leading-relaxed">Hand-selected catamarans, speedboats, and yachts — maintained, insured, and crewed to five-star standards.</p>
+        </div>
+        <div class="glass rounded-2xl p-8 shadow-glass hover:shadow-luxury transition-all duration-400 group">
+          <div class="w-12 h-12 rounded-xl bg-ocean-900/5 flex items-center justify-center text-ocean-800 group-hover:bg-gold/10 group-hover:text-gold-dark transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A2 2 0 013 15.382V6.618a2 2 0 011.553-1.894L9 2m0 18l6-3m-6 3V2m6 15l5.447 2.724A2 2 0 0021 18.382V9.618a2 2 0 00-1.553-1.894L15 5m0 12V5"/></svg>
+          </div>
+          <h3 class="mt-6 font-display text-xl text-ocean-900">Flexible Routes</h3>
+          <p class="mt-3 text-sm text-slate-500 leading-relaxed">Half-day escapes to multi-day voyages. Your itinerary, your pace — designed around you.</p>
+        </div>
+        <div class="glass rounded-2xl p-8 shadow-glass hover:shadow-luxury transition-all duration-400 group">
+          <div class="w-12 h-12 rounded-xl bg-ocean-900/5 flex items-center justify-center text-ocean-800 group-hover:bg-gold/10 group-hover:text-gold-dark transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12 6a3 3 0 100-6 3 3 0 000 6z"/></svg>
+          </div>
+          <h3 class="mt-6 font-display text-xl text-ocean-900">Chinese &amp; English Support</h3>
+          <p class="mt-3 text-sm text-slate-500 leading-relaxed">Fluent bilingual concierge from inquiry to disembarkation. WeChat, LINE, and WhatsApp ready.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Boat Recommendation Quiz -->
+  <section id="boat-quiz" class="py-20 sm:py-28 bg-gradient-to-b from-white via-foam/50 to-white relative overflow-hidden">
+    <div class="absolute top-0 left-0 right-0 gold-line max-w-2xl mx-auto opacity-60"></div>
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10 sm:mb-12">
+        <p class="text-gold-dark text-xs uppercase tracking-[0.35em] font-medium mb-3">Boat Recommendation Quiz</p>
+        <h2 class="font-display text-4xl sm:text-5xl text-ocean-900 font-medium">Find Your Perfect Boat</h2>
+        <p class="mt-4 text-slate-500 text-sm sm:text-base max-w-lg mx-auto">Answer four quick questions — we'll match you with the ideal charter in seconds.</p>
+      </div>
+
+      <div class="glass rounded-3xl p-6 sm:p-10 shadow-luxury border border-white/90">
+        <!-- Progress -->
+        <div class="mb-8 sm:mb-10">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+            <span id="quiz-progress-label">Question 1 of 4</span>
+            <span id="quiz-progress-pct">0%</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden">
+            <div id="quiz-progress-bar" class="quiz-progress-fill h-full rounded-full bg-gradient-to-r from-ocean-800 to-gold" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Q1: People -->
+        <div class="quiz-question mb-8 sm:mb-10" data-question="people">
+          <h3 class="font-display text-xl sm:text-2xl text-ocean-900 mb-4">How many people?</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label="Group size">
+            <button type="button" class="quiz-option text-left px-4 py-4 rounded-2xl border border-slate-200/80 bg-white/70" data-q="people" data-value="small" data-scores='{"catamaran":1,"speedboat":2,"luxury":2}'>
+              <span class="block text-sm font-medium text-ocean-900">2 – 4 guests</span>
+              <span class="block text-xs text-slate-400 mt-1">Intimate outing</span>
+            </button>
+            <button type="button" class="quiz-option text-left px-4 py-4 rounded-2xl border border-slate-200/80 bg-white/70" data-q="people" data-value="medium" data-scores='{"catamaran":2,"speedboat":2,"luxury":1}'>
+              <span class="block text-sm font-medium text-ocean-900">5 – 10 guests</span>
+              <span class="block text-xs text-slate-400 mt-1">Friends or small family</span>
+            </button>
+            <button type="button" class="quiz-option text-left px-4 py-4 rounded-2xl border border-slate-200/80 bg-white/70" data-q="people" data-value="large" data-scores='{"catamaran":3,"speedboat":1,"luxury":1}'>
+              <span class="block text-sm font-medium text-ocean-900">11 – 20 guests</span>
+              <span class="block text-xs text-slate-400 mt-1">Group celebration</span>
+            </button>
+            <button type="button" class="quiz-option text-left px-4 py-4 rounded-2xl border border-slate-200/80 bg-white/70" data-q="people" data-value="xlarge" data-scores='{"catamaran":4,"speedboat":0,"luxury":1}'>
+              <span class="block text-sm font-medium text-ocean-900">20+ guests</span>
+              <span class="block text-xs text-slate-400 mt-1">Large party or event</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Q2: Budget -->
+        <div class="quiz-question mb-8 sm:mb-10" data-question="budget">
+          <h3 class="font-display text-xl sm:text-2xl text-ocean-900 mb-4">What is your budget?</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label="Budget">
+            <button type="button" class="quiz-option text-left px-4 py-4 rounded-2xl border border-slate-200/80 bg-white/70" data-q="budget" data-value="economy" data-scores='{"catamaran":1,"speedboat":3,"luxury":0}'>
+              <span class="block text-sm font-medium text-ocean-900">Under ฿15,000</span>
+              <span class="block text-xs text-slate-400 mt-1">Half-day adventure</span>
+            </button>
+            <button type="button" class="quiz-option text-left px-4 py-4 rounded-2xl border border-slate-200/80 bg-white/70" data-q="budget" data-value="mid" data-scores='{"catamaran":2,"speedboat":2,"luxury":0}'>
+              <span class="block text-sm font-medium text-ocean-900">฿15,000 – ฿30,000</span>
+              <span class="block text-xs text-slate-400 mt-1">Full-day charter</span>
+            </button>
+            <button type="button" class="quiz-option text-left px-4 py-4 rounded-2xl border border-slate-200/80 bg-white/70" data-q="budget" data-value="premium" data-scores='{"catamaran":2,"speedboat":1,"luxury":2}'>
+              <span class="block text-sm font-medium text-ocean-900">฿30,000 – ฿60,000</span>
+              <span class="block text-xs text-slate-400 mt-1">Premium experience</span>
+            </button>
+            <button type="button" class="quiz-option text-left px-4 py-4 rounded-2xl border border-slate-200/80 bg-white/70" data-q="budget" data-value="luxury" data-scores='{"catamaran":1,"speedboat":0,"luxury":4}'>
+              <span class="block text-sm font-medium text-ocean-900">฿60,000+</span>
+              <span class="block text-xs text-slate-400 mt-1">No compromise</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Q3: Relaxing or adventure -->
+        <div class="quiz-question mb-8 sm:mb-10" data-question="vibe">
+          <h3 class="font-display text-xl sm:text-2xl text-ocean-900 mb-4">Relaxing or adventure?</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="group" aria-label="Trip vibe">
+            <button type="button" class="quiz-option text-left px-4 py-4 rounded-2xl border border-slate-200/80 bg-white/70" data-q="vibe" data-value="relaxing" data-scores='{"catamaran":3,"speedboat":0,"luxury":2}'>
+              <span class="block text-sm font-medium text-ocean-900">Relaxing</span>
+              <span class="block text-xs text-slate-400 mt-1">Sunset &amp; slow sails</span>
+            </button>
+            <button type="button" class="quiz-option text-left px-4 py-4 rounded-2xl border border-slate-200/80 bg-white/70" data-q="vibe" data-value="balanced" data-scores='{"catamaran":2,"speedboat":1,"luxury":1}'>
+              <span class="block text-sm font-medium text-ocean-900">A bit of both</span>
+              <span class="block text-xs text-slate-400 mt-1">Mix pace &amp; explore</span>
+            </button>
+            <button type="button" class="quiz-option text-left px-4 py-4 rounded-2xl border border-slate-200/80 bg-white/70" data-q="vibe" data-value="adventure" data-scores='{"catamaran":0,"speedboat":4,"luxury":1}'>
+              <span class="block text-sm font-medium text-ocean-900">Adventure</span>
+              <span class="block text-xs text-slate-400 mt-1">Speed &amp; adrenaline</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Q4: Family or party -->
+        <div class="quiz-question mb-2" data-question="occasion">
+          <h3 class="font-display text-xl sm:text-2xl text-ocean-900 mb-4">Family trip or party vibe?</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label="Occasion">
+            <button type="button" class="quiz-option text-left px-4 py-4 rounded-2xl border border-slate-200/80 bg-white/70" data-q="occasion" data-value="family" data-scores='{"catamaran":4,"speedboat":1,"luxury":1}'>
+              <span class="block text-sm font-medium text-ocean-900">Family trip</span>
+              <span class="block text-xs text-slate-400 mt-1">All ages, comfort first</span>
+            </button>
+            <button type="button" class="quiz-option text-left px-4 py-4 rounded-2xl border border-slate-200/80 bg-white/70" data-q="occasion" data-value="romantic" data-scores='{"catamaran":3,"speedboat":0,"luxury":2}'>
+              <span class="block text-sm font-medium text-ocean-900">Romantic escape</span>
+              <span class="block text-xs text-slate-400 mt-1">Couples &amp; anniversaries</span>
+            </button>
+            <button type="button" class="quiz-option text-left px-4 py-4 rounded-2xl border border-slate-200/80 bg-white/70" data-q="occasion" data-value="party" data-scores='{"catamaran":2,"speedboat":3,"luxury":0}'>
+              <span class="block text-sm font-medium text-ocean-900">Party vibe</span>
+              <span class="block text-xs text-slate-400 mt-1">Friends &amp; celebrations</span>
+            </button>
+            <button type="button" class="quiz-option text-left px-4 py-4 rounded-2xl border border-slate-200/80 bg-white/70" data-q="occasion" data-value="vip" data-scores='{"catamaran":0,"speedboat":0,"luxury":4}'>
+              <span class="block text-sm font-medium text-ocean-900">VIP / Business</span>
+              <span class="block text-xs text-slate-400 mt-1">Privacy &amp; prestige</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div id="quiz-result" class="quiz-result-panel" aria-live="polite">
+          <div class="quiz-result-card rounded-2xl bg-ocean-900 text-white p-6 sm:p-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-48 h-48 bg-gold/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4"></div>
+            <div class="relative">
+              <p class="text-gold text-xs uppercase tracking-[0.3em] font-medium mb-2">Your Perfect Match</p>
+              <h3 id="quiz-result-boat" class="font-display text-3xl sm:text-4xl text-white">—</h3>
+              <p id="quiz-result-reason" class="mt-4 text-white/75 text-sm sm:text-base leading-relaxed">—</p>
+              <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="rounded-xl bg-white/5 border border-white/10 px-4 py-3">
+                  <p class="text-[10px] uppercase tracking-widest text-gold-light/80">Recommended Route</p>
+                  <p id="quiz-result-route" class="mt-1 text-sm font-medium text-white">—</p>
+                </div>
+                <div class="rounded-xl bg-white/5 border border-white/10 px-4 py-3">
+                  <p class="text-[10px] uppercase tracking-widest text-gold-light/80">Price Range</p>
+                  <p id="quiz-result-price" class="mt-1 text-sm font-medium text-white">—</p>
+                </div>
+              </div>
+              <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                <a id="quiz-result-cta" href="#contact" class="inline-flex items-center justify-center gap-2 bg-gold text-ocean-950 font-medium px-6 py-3.5 rounded-full hover:bg-gold-light transition-colors text-sm">
+                  Book This Charter
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+                <button type="button" id="quiz-reset" class="inline-flex items-center justify-center gap-2 border border-white/25 text-white font-medium px-6 py-3.5 rounded-full hover:bg-white/10 transition-colors text-sm">
+                  Retake Quiz
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Boat Finder -->
+  <section id="boat-finder" class="py-20 sm:py-24 bg-gradient-to-b from-foam to-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass rounded-3xl p-8 sm:p-12 shadow-luxury text-center">
+        <p class="text-gold-dark text-xs uppercase tracking-[0.35em] font-medium mb-3">Quick Boat Finder</p>
+        <h2 class="font-display text-3xl sm:text-4xl text-ocean-900 font-medium">What Kind of Day Are You Planning?</h2>
+        <p class="mt-4 text-slate-500 text-sm sm:text-base max-w-lg mx-auto">Select your travel style — we'll highlight the perfect vessel below.</p>
+        <div class="mt-10 flex flex-wrap justify-center gap-3" role="group" aria-label="Boat finder">
+          <button type="button" class="match-tag inline-flex items-center gap-2 px-5 py-3 rounded-full border border-slate-200/80 bg-white/80 text-sm text-ocean-900 font-medium hover:border-gold/50 hover:shadow-md" data-tag="romantic-sunset" aria-pressed="false">
+            <svg class="w-4 h-4 text-ocean-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v2m0 14v2M5.6 5.6l1.4 1.4m9.9 9.9l1.4 1.4M3 12h2m14 0h2"/></svg>
+            Romantic Sunset
+          </button>
+          <button type="button" class="match-tag inline-flex items-center gap-2 px-5 py-3 rounded-full border border-slate-200/80 bg-white/80 text-sm text-ocean-900 font-medium hover:border-gold/50 hover:shadow-md" data-tag="family-trip" aria-pressed="false">
+            <svg class="w-4 h-4 text-ocean-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a4 4 0 00-4-4h-1M9 20H4v-2a4 4 0 014-4h1m8-6a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            Family Trip
+          </button>
+          <button type="button" class="match-tag inline-flex items-center gap-2 px-5 py-3 rounded-full border border-slate-200/80 bg-white/80 text-sm text-ocean-900 font-medium hover:border-gold/50 hover:shadow-md" data-tag="island-hopping" aria-pressed="false">
+            <svg class="w-4 h-4 text-ocean-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/></svg>
+            Island Hopping
+          </button>
+          <button type="button" class="match-tag inline-flex items-center gap-2 px-5 py-3 rounded-full border border-slate-200/80 bg-white/80 text-sm text-ocean-900 font-medium hover:border-gold/50 hover:shadow-md" data-tag="luxury-experience" aria-pressed="false">
+            <svg class="w-4 h-4 text-ocean-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3l2 4h11l2-4H5zm2 6l-1.5 9h11L15 9H7z"/></svg>
+            Luxury Experience
+          </button>
+        </div>
+        <p id="boat-finder-hint" class="mt-8 text-sm text-slate-500 min-h-[1.5rem]" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet -->
+  <section id="fleet" class="py-20 sm:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center max-w-2xl mx-auto mb-14 sm:mb-16">
+        <p class="text-gold-dark text-xs uppercase tracking-[0.35em] font-medium mb-3">Our Fleet</p>
+        <h2 class="font-display text-4xl sm:text-5xl text-ocean-900 font-medium">Choose Your Vessel</h2>
+        <p class="mt-4 text-slate-500 leading-relaxed">Three ways to experience the Andaman — each with transparent pricing and bespoke routing.</p>
+      </div>
+
+      <div id="fleet-cards" class="fleet-cards grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- Catamaran -->
+        <article data-boat="catamaran" class="fleet-card img-zoom group relative flex flex-col glass rounded-2xl overflow-hidden shadow-glass hover:shadow-luxury">
+          <span class="fleet-recommended hidden absolute top-4 right-4 z-20 text-[10px] uppercase tracking-widest font-semibold text-ocean-900 bg-gold px-3 py-1.5 rounded-full">Recommended</span>
+          <span class="absolute top-4 left-4 z-20 text-[10px] uppercase tracking-widest font-medium text-white bg-ocean-900/70 backdrop-blur-sm px-3 py-1 rounded-full">Best For · Couples &amp; Families</span>
+          <div class="relative aspect-[4/3] overflow-hidden bg-ocean-900">
+            <img src="https://images.unsplash.com/photo-1414437384035-787b9df782d7?auto=format&fit=crop&w=900&h=675&q=85" alt="Catamaran at sunset" class="card-image w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ocean-950/70 to-transparent"></div>
+          </div>
+          <div class="flex flex-col flex-1 p-7 sm:p-8">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-gold-dark font-medium">Sailing Catamaran</p>
+            <h3 class="font-display text-3xl text-ocean-900 font-medium mt-1">Catamaran</h3>
+            <p class="mt-3 text-sm text-slate-500 leading-relaxed">Sunset sails, Instagram-worthy decks, and twin-hull stability. The unhurried choice for golden-hour romance and group gatherings.</p>
+            <div class="mt-5 grid grid-cols-2 gap-3 text-sm">
+              <div class="rounded-xl bg-white/60 border border-slate-100 px-3 py-2.5">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400">Guests</p>
+                <p class="font-medium text-ocean-900 mt-0.5">2 – 30</p>
+              </div>
+              <div class="rounded-xl bg-white/60 border border-slate-100 px-3 py-2.5">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400">Route</p>
+                <p class="font-medium text-ocean-900 mt-0.5">Sunset Cruise</p>
+              </div>
+            </div>
+            <p class="mt-4 font-display text-2xl text-ocean-900">From <span class="text-gold-dark">฿18,000</span> <span class="text-sm text-slate-400 font-sans font-normal">/ half day</span></p>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li class="text-[10px] uppercase tracking-wide text-ocean-800 bg-foam px-2.5 py-1 rounded-full">Sunset</li>
+              <li class="text-[10px] uppercase tracking-wide text-ocean-800 bg-foam px-2.5 py-1 rounded-full">Photo-ready</li>
+              <li class="text-[10px] uppercase tracking-wide text-ocean-800 bg-foam px-2.5 py-1 rounded-full">Stable</li>
+            </ul>
+            <a href="#contact" class="mt-6 mt-auto inline-flex items-center justify-center gap-2 text-sm font-medium bg-ocean-900 text-white px-6 py-3.5 rounded-full hover:bg-ocean-800 transition-colors">
+              Enquire Catamaran
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Speedboat -->
+        <article data-boat="speedboat" class="fleet-card img-zoom group relative flex flex-col glass rounded-2xl overflow-hidden shadow-glass hover:shadow-luxury">
+          <span class="fleet-recommended hidden absolute top-4 right-4 z-20 text-[10px] uppercase tracking-widest font-semibold text-ocean-900 bg-gold px-3 py-1.5 rounded-full">Recommended</span>
+          <span class="absolute top-4 left-4 z-20 text-[10px] uppercase tracking-widest font-medium text-white bg-ocean-900/70 backdrop-blur-sm px-3 py-1 rounded-full">Best For · Young Adventurers</span>
+          <div class="relative aspect-[4/3] overflow-hidden bg-ocean-800">
+            <img src="https://images.unsplash.com/photo-1754934076886-55317e36f1a5?auto=format&fit=crop&w=900&h=675&q=85" alt="Speedboat island hopping" class="card-image w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ocean-950/70 to-transparent"></div>
+          </div>
+          <div class="flex flex-col flex-1 p-7 sm:p-8">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-gold-dark font-medium">Private Speedboat</p>
+            <h3 class="font-display text-3xl text-ocean-900 font-medium mt-1">Speedboat</h3>
+            <p class="mt-3 text-sm text-slate-500 leading-relaxed">Maximum efficiency across the archipelago. Phi Phi, Maya Bay, and snorkel stops in one adrenaline-filled day.</p>
+            <div class="mt-5 grid grid-cols-2 gap-3 text-sm">
+              <div class="rounded-xl bg-white/60 border border-slate-100 px-3 py-2.5">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400">Guests</p>
+                <p class="font-medium text-ocean-900 mt-0.5">2 – 12</p>
+              </div>
+              <div class="rounded-xl bg-white/60 border border-slate-100 px-3 py-2.5">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400">Route</p>
+                <p class="font-medium text-ocean-900 mt-0.5">Multi-Island</p>
+              </div>
+            </div>
+            <p class="mt-4 font-display text-2xl text-ocean-900">From <span class="text-gold-dark">฿12,000</span> <span class="text-sm text-slate-400 font-sans font-normal">/ full day</span></p>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li class="text-[10px] uppercase tracking-wide text-ocean-800 bg-foam px-2.5 py-1 rounded-full">Fast</li>
+              <li class="text-[10px] uppercase tracking-wide text-ocean-800 bg-foam px-2.5 py-1 rounded-full">Multi-island</li>
+              <li class="text-[10px] uppercase tracking-wide text-ocean-800 bg-foam px-2.5 py-1 rounded-full">Thrilling</li>
+            </ul>
+            <a href="#contact" class="mt-6 mt-auto inline-flex items-center justify-center gap-2 text-sm font-medium bg-ocean-900 text-white px-6 py-3.5 rounded-full hover:bg-ocean-800 transition-colors">
+              Enquire Speedboat
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Luxury Yacht -->
+        <article data-boat="luxury" class="fleet-card img-zoom group relative flex flex-col glass rounded-2xl overflow-hidden shadow-glass hover:shadow-luxury ring-1 ring-gold/20">
+          <span class="fleet-recommended hidden absolute top-4 right-4 z-20 text-[10px] uppercase tracking-widest font-semibold text-ocean-900 bg-gold px-3 py-1.5 rounded-full">Recommended</span>
+          <span class="absolute top-4 left-4 z-20 text-[10px] uppercase tracking-widest font-medium text-ocean-950 bg-gold px-3 py-1 rounded-full">Best For · VIP &amp; Business</span>
+          <div class="relative aspect-[4/3] overflow-hidden bg-ocean-900">
+            <img src="https://images.unsplash.com/photo-1759849230475-2650595348c6?auto=format&fit=crop&w=900&h=675&q=85" alt="Luxury yacht charter" class="card-image w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ocean-950/70 to-transparent"></div>
+          </div>
+          <div class="flex flex-col flex-1 p-7 sm:p-8">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-gold-dark font-medium">Private Charter</p>
+            <h3 class="font-display text-3xl text-ocean-900 font-medium mt-1">Luxury Yacht</h3>
+            <p class="mt-3 text-sm text-slate-500 leading-relaxed">Exclusive VIP charter with private crew, premium cabins, and absolute discretion. The pinnacle of Andaman hospitality.</p>
+            <div class="mt-5 grid grid-cols-2 gap-3 text-sm">
+              <div class="rounded-xl bg-white/60 border border-slate-100 px-3 py-2.5">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400">Guests</p>
+                <p class="font-medium text-ocean-900 mt-0.5">2 – 20</p>
+              </div>
+              <div class="rounded-xl bg-white/60 border border-slate-100 px-3 py-2.5">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400">Route</p>
+                <p class="font-medium text-ocean-900 mt-0.5">Bespoke VIP</p>
+              </div>
+            </div>
+            <p class="mt-4 font-display text-2xl text-ocean-900">From <span class="text-gold-dark">฿65,000</span> <span class="text-sm text-slate-400 font-sans font-normal">/ day</span></p>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li class="text-[10px] uppercase tracking-wide text-ocean-800 bg-foam px-2.5 py-1 rounded-full">Private</li>
+              <li class="text-[10px] uppercase tracking-wide text-ocean-800 bg-foam px-2.5 py-1 rounded-full">VIP Crew</li>
+              <li class="text-[10px] uppercase tracking-wide text-ocean-800 bg-foam px-2.5 py-1 rounded-full">Premium</li>
+            </ul>
+            <a href="#contact" class="mt-6 mt-auto inline-flex items-center justify-center gap-2 text-sm font-medium bg-gold text-ocean-950 px-6 py-3.5 rounded-full hover:bg-gold-light transition-colors">
+              Enquire Luxury Yacht
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Phuket Routes -->
+  <section id="routes" class="py-24 sm:py-32 bg-sand relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center max-w-2xl mx-auto mb-14 sm:mb-16">
+        <p class="text-gold-dark text-xs uppercase tracking-[0.35em] font-medium mb-3">Operated Daily from Chalong &amp; Royal Phuket Marina</p>
+        <h2 class="font-display text-4xl sm:text-5xl text-ocean-900 font-medium">Real Phuket Routes</h2>
+        <p class="mt-4 text-slate-500 leading-relaxed">These are the itineraries our guests book most — real timings, real boats, no surprises on the day.</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+        <article class="route-card reveal reveal-delay-1 img-zoom group flex flex-col sm:flex-row glass rounded-2xl overflow-hidden border border-slate-100/80 shadow-glass">
+          <div class="sm:w-2/5 aspect-[16/11] sm:aspect-auto sm:min-h-[220px] overflow-hidden shrink-0">
+            <img src="https://images.unsplash.com/photo-1552465011-88efb40242e1?auto=format&fit=crop&w=700&h=500&q=85" alt="Phi Phi Islands" class="card-image w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="flex-1 p-6 sm:p-7">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="text-[10px] uppercase tracking-widest font-medium text-gold-dark bg-gold/10 px-2.5 py-1 rounded-full">Most Popular</span>
+              <span class="text-xs text-slate-400">8 – 9 hours · Depart 7:30 AM</span>
+            </div>
+            <h3 class="font-display text-2xl text-ocean-900">Phi Phi Islands</h3>
+            <p class="mt-2 text-sm text-slate-500 leading-relaxed">Maya Bay, Viking Cave, and snorkelling at Bamboo Island. Lunch on the beach — the classic Andaman day everyone talks about back home.</p>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-foam text-ocean-800"><strong class="font-medium">Boat:</strong> Speedboat or Catamaran</span>
+              <span class="px-2.5 py-1 rounded-md bg-foam text-ocean-800"><strong class="font-medium">Best for:</strong> Friends, couples, first-timers</span>
+            </div>
+            <a href="#contact" class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-ocean-800 hover:text-gold-dark transition-colors">Get a quote <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="route-card reveal reveal-delay-2 img-zoom group flex flex-col sm:flex-row glass rounded-2xl overflow-hidden border border-slate-100/80 shadow-glass">
+          <div class="sm:w-2/5 aspect-[16/11] sm:aspect-auto sm:min-h-[220px] overflow-hidden shrink-0">
+            <img src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=700&h=500&q=85" alt="Racha and Coral Island" class="card-image w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="flex-1 p-6 sm:p-7">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="text-[10px] uppercase tracking-widest font-medium text-ocean-700 bg-foam px-2.5 py-1 rounded-full">Family Favourite</span>
+              <span class="text-xs text-slate-400">6 – 7 hours · Depart 8:00 AM</span>
+            </div>
+            <h3 class="font-display text-2xl text-ocean-900">Racha + Coral Island</h3>
+            <p class="mt-2 text-sm text-slate-500 leading-relaxed">Clear water, easy snorkelling, and short sailing legs. Banana Beach on Coral, then Racha Yai for a long swim and lunch.</p>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-foam text-ocean-800"><strong class="font-medium">Boat:</strong> Speedboat or Catamaran</span>
+              <span class="px-2.5 py-1 rounded-md bg-foam text-ocean-800"><strong class="font-medium">Best for:</strong> Families with kids</span>
+            </div>
+            <a href="#contact" class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-ocean-800 hover:text-gold-dark transition-colors">Get a quote <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="route-card reveal reveal-delay-1 img-zoom group flex flex-col sm:flex-row glass rounded-2xl overflow-hidden border border-slate-100/80 shadow-glass">
+          <div class="sm:w-2/5 aspect-[16/11] sm:aspect-auto sm:min-h-[220px] overflow-hidden shrink-0">
+            <img src="https://images.unsplash.com/photo-1537953770225-93fd6ca66ae5?auto=format&fit=crop&w=700&h=500&q=85" alt="James Bond Island" class="card-image w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="flex-1 p-6 sm:p-7">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="text-xs text-slate-400">7 – 8 hours · Depart 7:00 AM</span>
+            </div>
+            <h3 class="font-display text-2xl text-ocean-900">James Bond Island</h3>
+            <p class="mt-2 text-sm text-slate-500 leading-relaxed">Phang Nga Bay's limestone towers and hidden lagoons. Kayak Hong Island, photograph Khao Phing Kan, then lunch at the floating village.</p>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-foam text-ocean-800"><strong class="font-medium">Boat:</strong> Speedboat or Luxury Yacht</span>
+              <span class="px-2.5 py-1 rounded-md bg-foam text-ocean-800"><strong class="font-medium">Best for:</strong> Sightseers, all ages</span>
+            </div>
+            <a href="#contact" class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-ocean-800 hover:text-gold-dark transition-colors">Get a quote <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="route-card reveal reveal-delay-2 img-zoom group flex flex-col sm:flex-row glass rounded-2xl overflow-hidden border border-slate-100/80 shadow-glass">
+          <div class="sm:w-2/5 aspect-[16/11] sm:aspect-auto sm:min-h-[220px] overflow-hidden shrink-0">
+            <img src="https://images.unsplash.com/photo-1414437384035-787b9df782d7?auto=format&fit=crop&w=700&h=500&q=85" alt="Sunset cruise Phuket" class="card-image w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="flex-1 p-6 sm:p-7">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="text-[10px] uppercase tracking-widest font-medium text-gold-dark bg-gold/10 px-2.5 py-1 rounded-full">Romantic</span>
+              <span class="text-xs text-slate-400">4 – 5 hours · Depart 2:30 PM</span>
+            </div>
+            <h3 class="font-display text-2xl text-ocean-900">Sunset Cruise</h3>
+            <p class="mt-2 text-sm text-slate-500 leading-relaxed">Late afternoon along Phuket's west coast. Champagne optional, music on deck, and the sun dropping behind the Andaman — no rush, no crowds.</p>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-foam text-ocean-800"><strong class="font-medium">Boat:</strong> Catamaran</span>
+              <span class="px-2.5 py-1 rounded-md bg-foam text-ocean-800"><strong class="font-medium">Best for:</strong> Couples, proposals</span>
+            </div>
+            <a href="#contact" class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-ocean-800 hover:text-gold-dark transition-colors">Get a quote <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews -->
+  <section id="reviews" class="py-24 sm:py-28 bg-white border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+        <p class="text-gold-dark text-xs uppercase tracking-[0.35em] font-medium mb-3">Guest Stories</p>
+        <h2 class="font-display text-4xl sm:text-5xl text-ocean-900 font-medium">What Our Guests Say</h2>
+        <p class="mt-4 text-slate-500">Reviews from recent charters — unedited except for length.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <blockquote class="review-card reveal reveal-delay-1 glass rounded-2xl p-7 sm:p-8 border border-slate-100 shadow-glass">
+          <div class="flex gap-0.5 text-gold mb-4" aria-label="5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="text-sm text-slate-600 leading-relaxed">"We'd done the big speedboat tours before and hated the crowds. This time we booked a private catamaran for just the six of us. The crew remembered our kids' names, stopped when they wanted to swim longer, and timed Maya Bay so we weren't elbow-to-elbow. Genuinely the highlight of our two weeks in Thailand."</p>
+          <footer class="mt-6 pt-5 border-t border-slate-100">
+            <p class="text-sm font-medium text-ocean-900">Sarah Mitchell</p>
+            <p class="text-xs text-slate-400 mt-0.5">Melbourne, Australia</p>
+          </footer>
+        </blockquote>
+        <blockquote class="review-card reveal reveal-delay-2 glass rounded-2xl p-7 sm:p-8 border border-slate-100 shadow-glass">
+          <div class="flex gap-0.5 text-gold mb-4" aria-label="5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="text-sm text-slate-600 leading-relaxed">"Booked on WhatsApp the night before — slightly worried it was too last-minute. Reply in ten minutes, pickup at the hotel at 7am sharp. Phi Phi in a day is tiring but worth it; our captain knew a snorkel spot with almost nobody else there. Would've paid double for the flexibility."</p>
+          <footer class="mt-6 pt-5 border-t border-slate-100">
+            <p class="text-sm font-medium text-ocean-900">James &amp; Priya Okonkwo</p>
+            <p class="text-xs text-slate-400 mt-0.5">London, United Kingdom</p>
+          </footer>
+        </blockquote>
+        <blockquote class="review-card reveal reveal-delay-3 glass rounded-2xl p-7 sm:p-8 border border-slate-100 shadow-glass">
+          <div class="flex gap-0.5 text-gold mb-4" aria-label="5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="text-sm text-slate-600 leading-relaxed">"Organised a sunset cruise for my parents' 40th anniversary. They don't speak much English but the team sent a Chinese-speaking host without us even asking. Food was better than the hotel buffet. Mum cried when the sun went down — in a good way. Already recommended to colleagues in Singapore."</p>
+          <footer class="mt-6 pt-5 border-t border-slate-100">
+            <p class="text-sm font-medium text-ocean-900">Wei Chen</p>
+            <p class="text-xs text-slate-400 mt-0.5">Singapore</p>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Destinations -->
+  <section id="destinations" class="py-24 sm:py-32 bg-ocean-950 text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-30">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-gold/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 left-0 w-80 h-80 bg-ocean-600/20 rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="reveal text-center max-w-2xl mx-auto mb-14 sm:mb-16">
+        <p class="text-gold text-xs uppercase tracking-[0.35em] font-medium mb-3">Explore the Andaman</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-medium">Popular Destinations</h2>
+        <p class="mt-4 text-white/60 leading-relaxed">Iconic islands within reach of Phuket — each a masterpiece of nature.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+        <a href="#contact" class="dest-card img-zoom group block rounded-2xl overflow-hidden relative aspect-[3/4] sm:aspect-[4/5]">
+          <img src="https://images.unsplash.com/photo-1552465011-88efb40242e1?auto=format&fit=crop&w=600&h=800&q=85" alt="Phi Phi Islands" class="card-image w-full h-full object-cover" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ocean-950 via-ocean-950/40 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6">
+            <h3 class="font-display text-2xl">Phi Phi Islands</h3>
+            <p class="mt-2 text-sm text-white/70 leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-400">Emerald lagoons, Maya Bay, and vibrant marine life — the crown jewel of the Andaman.</p>
+          </div>
+        </a>
+        <a href="#contact" class="dest-card img-zoom group block rounded-2xl overflow-hidden relative aspect-[3/4] sm:aspect-[4/5]">
+          <img src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=600&h=800&q=85" alt="Racha Island" class="card-image w-full h-full object-cover" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ocean-950 via-ocean-950/40 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6">
+            <h3 class="font-display text-2xl">Racha Island</h3>
+            <p class="mt-2 text-sm text-white/70 leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-400">Crystal-clear waters and powder-white sand — a pristine escape south of Phuket.</p>
+          </div>
+        </a>
+        <a href="#contact" class="dest-card img-zoom group block rounded-2xl overflow-hidden relative aspect-[3/4] sm:aspect-[4/5]">
+          <img src="https://images.unsplash.com/photo-1520454977921-9537d0909faf?auto=format&fit=crop&w=600&h=800&q=85" alt="Coral Island" class="card-image w-full h-full object-cover" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ocean-950 via-ocean-950/40 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6">
+            <h3 class="font-display text-2xl">Coral Island</h3>
+            <p class="mt-2 text-sm text-white/70 leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-400">Snorkelling paradise just 15 minutes from Phuket — perfect for half-day charters.</p>
+          </div>
+        </a>
+        <a href="#contact" class="dest-card img-zoom group block rounded-2xl overflow-hidden relative aspect-[3/4] sm:aspect-[4/5]">
+          <img src="https://images.unsplash.com/photo-1537953770225-93fd6ca66ae5?auto=format&fit=crop&w=600&h=800&q=85" alt="James Bond Island" class="card-image w-full h-full object-cover" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ocean-950 via-ocean-950/40 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6">
+            <h3 class="font-display text-2xl">James Bond Island</h3>
+            <p class="mt-2 text-sm text-white/70 leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-400">Dramatic limestone karsts rising from Phang Nga Bay — a cinematic natural wonder.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <section class="py-14 bg-ocean-900 border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div><p class="font-display text-3xl text-gold-light">50+</p><p class="mt-1 text-xs uppercase tracking-widest text-white/50">Routes</p></div>
+        <div><p class="font-display text-3xl text-gold-light">500+</p><p class="mt-1 text-xs uppercase tracking-widest text-white/50">Charters / Year</p></div>
+        <div><p class="font-display text-3xl text-gold-light">24/7</p><p class="mt-1 text-xs uppercase tracking-widest text-white/50">Concierge</p></div>
+        <div><p class="font-display text-3xl text-gold-light">100%</p><p class="mt-1 text-xs uppercase tracking-widest text-white/50">Private</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-24 sm:py-28 bg-foam">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center mb-10 sm:mb-12">
+        <p class="text-gold-dark text-xs uppercase tracking-[0.35em] font-medium mb-3">Before You Sail</p>
+        <h2 class="font-display text-4xl sm:text-5xl text-ocean-900 font-medium">Frequently Asked Questions</h2>
+        <p class="mt-4 text-slate-500 text-sm sm:text-base">Honest answers from our operations team — the same people who'll be on your WhatsApp thread.</p>
+      </div>
+      <div class="reveal space-y-3">
+        <details class="faq-item glass rounded-2xl border border-slate-100/80 shadow-glass overflow-hidden group">
+          <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-5 text-left font-medium text-ocean-900 hover:bg-white/50 transition-colors">
+            <span>Will I get seasick?</span>
+            <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-gold-dark text-lg leading-none">+</span>
+          </summary>
+          <div class="px-5 sm:px-6 pb-5 text-sm text-slate-500 leading-relaxed border-t border-slate-100/80 pt-4">
+            Most guests are fine, especially on catamarans — the twin hulls barely rock. Speedboats move faster but we stick to sheltered routes when the forecast looks choppy. If you're prone to motion sickness, tell us when booking; we stock ginger tablets and can adjust timing to calmer morning departures.
+          </div>
+        </details>
+        <details class="faq-item glass rounded-2xl border border-slate-100/80 shadow-glass overflow-hidden group">
+          <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-5 text-left font-medium text-ocean-900 hover:bg-white/50 transition-colors">
+            <span>Is hotel transfer included?</span>
+            <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-gold-dark text-lg leading-none">+</span>
+          </summary>
+          <div class="px-5 sm:px-6 pb-5 text-sm text-slate-500 leading-relaxed border-t border-slate-100/80 pt-4">
+            Yes — private round-trip pickup and drop-off from Patong, Kata, Karon, Kamala, and Phuket Town is included on all full-day charters. Rawai and Mai Khao are usually covered too; just send your hotel name when you confirm and we'll quote any extra distance upfront. No surprises at the pier.
+          </div>
+        </details>
+        <details class="faq-item glass rounded-2xl border border-slate-100/80 shadow-glass overflow-hidden group">
+          <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-5 text-left font-medium text-ocean-900 hover:bg-white/50 transition-colors">
+            <span>Can we bring kids?</span>
+            <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-gold-dark text-lg leading-none">+</span>
+          </summary>
+          <div class="px-5 sm:px-6 pb-5 text-sm text-slate-500 leading-relaxed border-t border-slate-100/80 pt-4">
+            Absolutely. We host families every week. Life jackets for all sizes are on board, crews are used to slower snorkel stops and shorter legs, and the Racha + Coral route is especially popular with young children. Under-4s often travel free — message us your kids' ages and we'll confirm pricing.
+          </div>
+        </details>
+        <details class="faq-item glass rounded-2xl border border-slate-100/80 shadow-glass overflow-hidden group">
+          <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-5 text-left font-medium text-ocean-900 hover:bg-white/50 transition-colors">
+            <span>What happens if weather is bad?</span>
+            <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-gold-dark text-lg leading-none">+</span>
+          </summary>
+          <div class="px-5 sm:px-6 pb-5 text-sm text-slate-500 leading-relaxed border-t border-slate-100/80 pt-4">
+            Safety comes first. If the harbour master issues a no-sail notice or our captains deem conditions unsafe, we'll contact you the evening before or early that morning. You can reschedule at no extra charge or receive a full refund — your choice. Partial rain on an otherwise safe day usually means we adjust the route, not cancel.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-24 sm:py-32 bg-gradient-to-b from-white to-foam relative">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-gold-dark text-xs uppercase tracking-[0.35em] font-medium mb-4">Get in Touch</p>
+      <h2 class="font-display text-4xl sm:text-5xl text-ocean-900 font-medium">Plan Your Private Charter</h2>
+      <p class="mt-5 text-slate-500 leading-relaxed max-w-xl mx-auto">
+        Contact us for customized private charter experiences. Share your dates, group size, and dream itinerary — we respond within hours.
+      </p>
+      <div class="mt-12 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
+        <a href="https://wa.me/66812345678?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20a%20private%20yacht%20charter%20in%20Phuket" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 glass rounded-2xl px-8 py-4 shadow-glass hover:shadow-luxury transition-all group">
+          <span class="w-10 h-10 rounded-full bg-[#25D366]/10 flex items-center justify-center text-[#25D366] group-hover:scale-110 transition-transform">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </span>
+          <span class="text-left"><span class="block text-sm font-medium text-ocean-900">WhatsApp</span><span class="block text-xs text-slate-400">Instant reply</span></span>
+        </a>
+        <a href="#contact" class="inline-flex items-center justify-center gap-3 glass rounded-2xl px-8 py-4 shadow-glass hover:shadow-luxury transition-all group" onclick="alert('WeChat ID: PhuketYacht — scan to connect'); return false;">
+          <span class="w-10 h-10 rounded-full bg-[#07C160]/10 flex items-center justify-center text-[#07C160] group-hover:scale-110 transition-transform">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 00.213.67l-.985 2.899 3.317-1.976a.59.59 0 00.462-.05c.987.28 2.035.432 3.124.432 4.8 0 8.691-3.288 8.691-7.342 0-4.054-3.891-7.342-8.691-7.342zm-.89 9.812c-.533 0-1.038-.14-1.48-.386l-1.59.946 1.01-2.97a4.77 4.77 0 01-1.48-.386c-2.533 0-4.59 1.72-4.59 3.842s2.057 3.842 4.59 3.842c.533 0 1.038-.14 1.48-.386l1.59.946-1.01-2.97a4.77 4.77 0 001.48-.386c2.533 0 4.59-1.72 4.59-3.842s-2.057-3.842-4.59-3.842z"/></svg>
+          </span>
+          <span class="text-left"><span class="block text-sm font-medium text-ocean-900">WeChat</span><span class="block text-xs text-slate-400">PhuketYacht</span></span>
+        </a>
+        <a href="https://line.me/R/ti/p/@phuketyacht" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 glass rounded-2xl px-8 py-4 shadow-glass hover:shadow-luxury transition-all group">
+          <span class="w-10 h-10 rounded-full bg-[#06C755]/10 flex items-center justify-center text-[#06C755] group-hover:scale-110 transition-transform">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.63-.63.63h-2.386c-.345 0-.627-.286-.627-.63V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.63-.631.63-.346 0-.626-.286-.626-.63V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.63-.631.63-.345 0-.627-.286-.627-.63V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.63H4.917c-.345 0-.63-.286-.63-.63V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.63-.63.63M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+          </span>
+          <span class="text-left"><span class="block text-sm font-medium text-ocean-900">LINE</span><span class="block text-xs text-slate-400">@phuketyacht</span></span>
+        </a>
+      </div>
+      <p class="mt-10 text-sm text-slate-400">Or email <a href="mailto:hello@phuketyacht.com" class="text-ocean-800 hover:text-gold-dark underline underline-offset-2">hello@phuketyacht.com</a></p>
+    </div>
+  </section>
+
+  <!-- Sticky Contact -->
+  <div id="sticky-contact" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-3">
+    <div id="sticky-menu" class="sticky-menu flex flex-col gap-2 items-end">
+      <a href="https://wa.me/66812345678?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20a%20private%20yacht%20charter%20in%20Phuket" target="_blank" rel="noopener noreferrer" class="sticky-fab flex items-center gap-3 glass rounded-full pl-4 pr-5 py-3 shadow-luxury hover:shadow-xl border border-white/90 text-sm font-medium text-ocean-900">
+        <span class="w-9 h-9 rounded-full bg-[#25D366] flex items-center justify-center text-white shrink-0">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </span>
+        WhatsApp
+      </a>
+      <button type="button" id="sticky-wechat" class="sticky-fab flex items-center gap-3 glass rounded-full pl-4 pr-5 py-3 shadow-luxury hover:shadow-xl border border-white/90 text-sm font-medium text-ocean-900 w-full text-left">
+        <span class="w-9 h-9 rounded-full bg-[#07C160] flex items-center justify-center text-white shrink-0">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 00.213.67l-.985 2.899 3.317-1.976a.59.59 0 00.462-.05c.987.28 2.035.432 3.124.432 4.8 0 8.691-3.288 8.691-7.342 0-4.054-3.891-7.342-8.691-7.342zm-.89 9.812c-.533 0-1.038-.14-1.48-.386l-1.59.946 1.01-2.97a4.77 4.77 0 01-1.48-.386c-2.533 0-4.59 1.72-4.59 3.842s2.057 3.842 4.59 3.842c.533 0 1.038-.14 1.48-.386l1.59.946-1.01-2.97a4.77 4.77 0 001.48-.386c2.533 0 4.59-1.72 4.59-3.842s-2.057-3.842-4.59-3.842z"/></svg>
+        </span>
+        WeChat
+      </button>
+    </div>
+    <button type="button" id="sticky-toggle" class="sticky-fab w-14 h-14 rounded-full bg-ocean-900 text-white shadow-luxury flex items-center justify-center border-2 border-gold/40 hover:bg-ocean-800" aria-label="Open contact options" aria-expanded="false">
+      <svg id="sticky-icon-chat" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+      <svg id="sticky-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-ocean-950 text-white/40 py-12 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <p class="font-display text-xl text-white/90">Phuket Yacht</p>
+        <p class="mt-1 text-sm">Luxury Yacht &amp; Island Experiences in Phuket</p>
+      </div>
+      <p class="text-sm">&copy; 2026 Phuket Yacht Charter. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('bg-ocean-950/90', 'backdrop-blur-xl', 'shadow-lg', 'border-b', 'border-white/5');
+      } else {
+        header.classList.remove('bg-ocean-950/90', 'backdrop-blur-xl', 'shadow-lg', 'border-b', 'border-white/5');
+      }
+    });
+
+    menuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    const boatRecommendations = {
+      'romantic-sunset': { boat: 'catamaran', hint: 'Perfect match: <strong class="text-ocean-900">Catamaran</strong> — sunset sails, romantic decks, and a pace made for two.' },
+      'family-trip': { boat: 'catamaran', hint: 'Perfect match: <strong class="text-ocean-900">Catamaran</strong> — stable, spacious, and ideal for couples and families.' },
+      'island-hopping': { boat: 'speedboat', hint: 'Perfect match: <strong class="text-ocean-900">Speedboat</strong> — cover Phi Phi, Coral Island, and more in one action-packed day.' },
+      'luxury-experience': { boat: 'luxury', hint: 'Perfect match: <strong class="text-ocean-900">Luxury Yacht</strong> — private VIP charter with premium crew and bespoke routing.' },
+    };
+
+    const matchTags = document.querySelectorAll('.match-tag');
+    const fleetCards = document.querySelectorAll('.fleet-card');
+    const fleetCardsGrid = document.getElementById('fleet-cards');
+    const boatFinderHint = document.getElementById('boat-finder-hint');
+    let activeTag = null;
+
+    function setBoatMatch(tag) {
+      const selection = boatRecommendations[tag];
+      if (!selection || !fleetCardsGrid || !boatFinderHint) return;
+
+      if (activeTag === tag) {
+        activeTag = null;
+        matchTags.forEach((btn) => btn.setAttribute('aria-pressed', 'false'));
+        fleetCardsGrid.classList.remove('has-selection');
+        fleetCards.forEach((card) => {
+          card.classList.remove('is-recommended');
+          card.querySelector('.fleet-recommended')?.classList.add('hidden');
+        });
+        boatFinderHint.innerHTML = '';
+        return;
+      }
+
+      activeTag = tag;
+      matchTags.forEach((btn) => btn.setAttribute('aria-pressed', btn.dataset.tag === tag ? 'true' : 'false'));
+      fleetCardsGrid.classList.add('has-selection');
+      fleetCards.forEach((card) => {
+        const isMatch = card.dataset.boat === selection.boat;
+        card.classList.toggle('is-recommended', isMatch);
+        card.querySelector('.fleet-recommended')?.classList.toggle('hidden', !isMatch);
+      });
+      boatFinderHint.innerHTML = selection.hint;
+
+      document.getElementById('fleet')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const recommendedCard = document.querySelector(`.fleet-card[data-boat="${selection.boat}"]`);
+      if (recommendedCard && window.matchMedia('(max-width: 1023px)').matches) {
+        setTimeout(() => recommendedCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 400);
+      }
+    }
+
+    matchTags.forEach((btn) => btn.addEventListener('click', () => setBoatMatch(btn.dataset.tag)));
+
+    // Boat Recommendation Quiz
+    const quizAnswers = { people: null, budget: null, vibe: null, occasion: null };
+    const quizQuestions = ['people', 'budget', 'vibe', 'occasion'];
+    const quizOptions = document.querySelectorAll('.quiz-option');
+    const quizResultPanel = document.getElementById('quiz-result');
+    const quizProgressBar = document.getElementById('quiz-progress-bar');
+    const quizProgressLabel = document.getElementById('quiz-progress-label');
+    const quizProgressPct = document.getElementById('quiz-progress-pct');
+    const quizResetBtn = document.getElementById('quiz-reset');
+
+    const quizBoatData = {
+      catamaran: {
+        name: 'Catamaran',
+        reason: 'Your answers point to a relaxed, social day on the water — wide decks, golden-hour sunsets, and twin-hull stability make the catamaran ideal for families, couples, and group gatherings.',
+        route: 'Sunset Cruise · Coral Island · Racha Yai',
+        price: '฿18,000 – ฿45,000 / charter',
+        boatKey: 'catamaran',
+      },
+      speedboat: {
+        name: 'Speedboat',
+        reason: 'You want maximum islands in minimum time with an energetic edge. Our private speedboats are built for adventure — Phi Phi, Maya Bay, and snorkel stops in one thrilling day.',
+        route: 'Phi Phi · Maya Bay · Bamboo Island',
+        price: '฿12,000 – ฿28,000 / full day',
+        boatKey: 'speedboat',
+      },
+      luxury: {
+        name: 'Luxury Yacht',
+        reason: 'Your preferences call for exclusivity, premium service, and absolute privacy. A fully crewed luxury yacht delivers VIP hospitality tailored to discerning guests and milestone celebrations.',
+        route: 'Bespoke VIP · Multi-day · Phang Nga Bay',
+        price: '฿65,000 – ฿150,000+ / day',
+        boatKey: 'luxury',
+      },
+    };
+
+    function updateQuizProgress() {
+      const answered = quizQuestions.filter((q) => quizAnswers[q]).length;
+      const pct = Math.round((answered / 4) * 100);
+      if (quizProgressBar) quizProgressBar.style.width = `${pct}%`;
+      if (quizProgressLabel) quizProgressLabel.textContent = answered === 4 ? 'Complete' : `Question ${answered + 1} of 4`;
+      if (quizProgressPct) quizProgressPct.textContent = `${pct}%`;
+    }
+
+    function calculateQuizResult() {
+      const totals = { catamaran: 0, speedboat: 0, luxury: 0 };
+      quizQuestions.forEach((q) => {
+        const btn = document.querySelector(`.quiz-option.is-selected[data-q="${q}"]`);
+        if (!btn) return;
+        try {
+          const scores = JSON.parse(btn.dataset.scores);
+          Object.keys(scores).forEach((key) => { totals[key] += scores[key]; });
+        } catch (e) { /* ignore */ }
+      });
+      const sorted = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+      if (sorted[0][1] === sorted[1][1]) {
+        if (quizAnswers.budget === 'luxury' || quizAnswers.occasion === 'vip') return 'luxury';
+        if (quizAnswers.vibe === 'adventure' || quizAnswers.occasion === 'party') return 'speedboat';
+      }
+      return sorted[0][0];
+    }
+
+    function showQuizResult(boatKey) {
+      const data = quizBoatData[boatKey];
+      if (!data || !quizResultPanel) return;
+
+      document.getElementById('quiz-result-boat').textContent = data.name;
+      document.getElementById('quiz-result-reason').textContent = data.reason;
+      document.getElementById('quiz-result-route').textContent = data.route;
+      document.getElementById('quiz-result-price').textContent = data.price;
+
+      quizResultPanel.classList.add('is-visible');
+      quizResultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      if (fleetCardsGrid) {
+        fleetCardsGrid.classList.add('has-selection');
+        fleetCards.forEach((card) => {
+          const isMatch = card.dataset.boat === data.boatKey;
+          card.classList.toggle('is-recommended', isMatch);
+          card.querySelector('.fleet-recommended')?.classList.toggle('hidden', !isMatch);
+        });
+      }
+    }
+
+    function resetQuiz() {
+      quizQuestions.forEach((q) => { quizAnswers[q] = null; });
+      quizOptions.forEach((btn) => btn.classList.remove('is-selected'));
+      quizResultPanel?.classList.remove('is-visible');
+      updateQuizProgress();
+      if (fleetCardsGrid) {
+        fleetCardsGrid.classList.remove('has-selection');
+        fleetCards.forEach((card) => {
+          card.classList.remove('is-recommended');
+          card.querySelector('.fleet-recommended')?.classList.add('hidden');
+        });
+      }
+    }
+
+    quizOptions.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const q = btn.dataset.q;
+        document.querySelectorAll(`.quiz-option[data-q="${q}"]`).forEach((b) => b.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+        quizAnswers[q] = btn.dataset.value;
+        updateQuizProgress();
+
+        const allAnswered = quizQuestions.every((key) => quizAnswers[key]);
+        if (allAnswered) {
+          setTimeout(() => showQuizResult(calculateQuizResult()), 300);
+        }
+      });
+    });
+
+    quizResetBtn?.addEventListener('click', resetQuiz);
+    updateQuizProgress();
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    if (revealEls.length && 'IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Sticky contact
+    const stickyToggle = document.getElementById('sticky-toggle');
+    const stickyMenu = document.getElementById('sticky-menu');
+    const stickyIconChat = document.getElementById('sticky-icon-chat');
+    const stickyIconClose = document.getElementById('sticky-icon-close');
+    const stickyWechat = document.getElementById('sticky-wechat');
+
+    stickyToggle?.addEventListener('click', () => {
+      const open = stickyMenu?.classList.toggle('is-open');
+      stickyToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      stickyIconChat?.classList.toggle('hidden', open);
+      stickyIconClose?.classList.toggle('hidden', !open);
+    });
+
+    stickyWechat?.addEventListener('click', () => {
+      alert('WeChat ID: PhuketYacht\nScan or search to connect with our team.');
+    });
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('sticky-contact');
+      if (wrap && !wrap.contains(e.target) && stickyMenu?.classList.contains('is-open')) {
+        stickyMenu.classList.remove('is-open');
+        stickyToggle?.setAttribute('aria-expanded', 'false');
+        stickyIconChat?.classList.remove('hidden');
+        stickyIconClose?.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
